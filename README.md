@@ -1,0 +1,2 @@
+# JavaSeleniumGradleTestNG
+Personal project
