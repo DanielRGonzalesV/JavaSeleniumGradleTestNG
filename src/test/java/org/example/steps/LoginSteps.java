@@ -10,10 +10,11 @@ import static org.testng.Assert.assertEquals;
 
 public class LoginSteps {
 
-    private LoginPage loginPage = new LoginPage();
+    private LoginPage loginPage;
 
     @Given("the user is on the login page")
     public void theUserIsOnTheLoginPage() {
+        loginPage = new LoginPage();
         loginPage.open(Config.getBaseUrl());
     }
 

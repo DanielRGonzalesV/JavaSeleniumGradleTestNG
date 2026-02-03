@@ -35,32 +35,27 @@ tasks.test {
 val forwardedProps = listOf(
     "browser",
     "baseUrl",
-    "timeoutSeconds",
+    "timeout",
     "headless"
 )
+
 tasks.register<Test>("runTest") {
     group = "verification"
     description = "Runs Cucumber/TestNG tests using gradle.properties configuration"
 
     dependsOn("testClasses")
 
-//    useTestNG()
-        useTestNG {
-        suites(file("src/test/resources/testng.xml"))
-    }
+    useTestNG()
+
     setScanForTestClasses(false)
     include("**/CucumberRunnerTest.class")
-//    useTestNG {
-//        suites(file("src/test/resources/testng.xml"))
-//    }
-//    setScanForTestClasses(false)
 
     testClassesDirs = sourceSets.test.get().output.classesDirs
     classpath = sourceSets.test.get().runtimeClasspath
 
-    doFirst {
-        println("testClassesDirs = ${testClassesDirs.files}")
-        println("classpath size = ${classpath.files.size}")
-        println("suite = ${file("src/test/resources/testng.xml").absolutePath}")
+    forwardedProps.forEach { key ->
+        if (project.hasProperty(key)) {
+            systemProperty(key, project.property(key).toString())
+        }
     }
 }

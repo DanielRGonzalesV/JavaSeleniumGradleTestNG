@@ -8,12 +8,12 @@ public final class Config {
 
     private Config() {}
 
-    private static String get(ConfigKey key) {
-        String value = System.getProperty(key.key());
+    private static String get(ConfigKey configKey) {
+        String value = System.getProperty(configKey.key());
 
         if (value == null || value.isBlank()) {
             throw new IllegalStateException(
-                    "Missing required config property: " + key.key()
+                    "Missing required config property: " + configKey.key()
             );
         }
         return value;
