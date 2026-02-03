@@ -45,3 +45,5 @@ bin/
 /.gradle/
 /.idea/
 /gradle/
+/target/cucumber-report.html
+/logs/example_logs.log
